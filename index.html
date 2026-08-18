@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workplace Dynamics Lab | MGMT 4690</title>
+<style>
+:root{
+  --navy-900:#0A1628;
+  --navy-800:#0F2340;
+  --navy-700:#16325C;
+  --navy-600:#1E4272;
+  --gold:#C9A227;
+  --gold-soft:#E3C566;
+  --parchment:#F5F2EA;
+  --ink:#1A2333;
+  --muted:#8FA3BF;
+  --green:#3E8E6E;
+  --rust:#B5533C;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans','Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono','SF Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--navy-900);
+  background-image:radial-gradient(ellipse at 50% -10%, #1B3A63 0%, var(--navy-900) 55%);
+  background-attachment:fixed;
+  color:var(--parchment);
+  font-family:var(--sans);
+  line-height:1.6;
+  padding:0 0 80px;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px}
+
+/* ---------- Header ---------- */
+header{padding:54px 0 34px;text-align:center;border-bottom:1px solid rgba(201,162,39,.28)}
+.eyebrow{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px
+}
+h1{
+  font-family:var(--serif);font-weight:700;font-size:clamp(2rem,5.2vw,3.15rem);
+  line-height:1.12;letter-spacing:-.01em
+}
+h1 em{font-style:italic;color:var(--gold-soft)}
+.sub{color:var(--muted);max-width:600px;margin:16px auto 0;font-size:1.02rem}
+.meta-strip{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px
+}
+.chip{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid rgba(201,162,39,.42);color:var(--gold-soft);
+  padding:6px 13px;border-radius:2px
+}
+
+/* ---------- Section frame ---------- */
+section{margin-top:56px;scroll-margin-top:20px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{
+  font-family:var(--mono);font-size:.78rem;color:var(--gold);letter-spacing:.2em;
+  border:1px solid rgba(201,162,39,.5);padding:4px 9px;border-radius:2px;flex-shrink:0
+}
+h2{font-family:var(--serif);font-size:clamp(1.45rem,3.4vw,2rem);font-weight:600}
+.sec-note{color:var(--muted);font-size:.95rem;margin-bottom:26px;max-width:660px}
+
+/* ---------- Video ---------- */
+.video-link{
+  display:flex;align-items:center;gap:20px;text-decoration:none;
+  border:1px solid rgba(201,162,39,.45);border-radius:5px;padding:24px 26px;
+  background:linear-gradient(135deg,rgba(201,162,39,.10),rgba(255,255,255,.03));
+  transition:border-color .18s,background .18s,transform .12s
+}
+.video-link:hover{
+  border-color:var(--gold);background:linear-gradient(135deg,rgba(201,162,39,.18),rgba(255,255,255,.05));
+  transform:translateY(-2px)
+}
+.video-link:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.vl-icon{
+  flex-shrink:0;width:54px;height:54px;border-radius:50%;
+  border:1.5px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;padding-left:4px
+}
+.vl-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+.vl-kicker{
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold)
+}
+.vl-title{
+  font-family:var(--serif);font-size:1.22rem;color:var(--parchment);line-height:1.3
+}
+.vl-url{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.vl-arrow{margin-left:auto;color:var(--gold);font-size:1.3rem;flex-shrink:0}
+.video-cap{margin-top:12px;font-size:.85rem;color:var(--muted)}
+
+/* ---------- Watch-for list ---------- */
+.watchfor{
+  margin-top:22px;border-left:2px solid var(--gold);padding:16px 20px;
+  background:rgba(255,255,255,.03);border-radius:0 4px 4px 0
+}
+.watchfor h3{
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;font-weight:500
+}
+.watchfor ul{list-style:none;display:grid;gap:7px}
+.watchfor li{padding-left:18px;position:relative;font-size:.94rem;color:#D8E2EF}
+.watchfor li::before{content:'—';position:absolute;left:0;color:var(--gold)}
+
+/* ---------- Cards ---------- */
+.card{
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid rgba(255,255,255,.11);border-radius:5px;padding:24px;margin-bottom:18px
+}
+.q-tag{
+  font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:10px
+}
+.stem{font-size:1.04rem;margin-bottom:8px;color:#EEF3F9}
+.stem strong{color:#fff}
+.ask{font-size:1.04rem;margin-bottom:16px;color:#EEF3F9;font-weight:500}
+
+.opts{display:grid;gap:9px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;
+  background:rgba(10,22,40,.55);border:1px solid rgba(255,255,255,.13);
+  color:var(--parchment);font-family:var(--sans);font-size:.96rem;line-height:1.5;
+  padding:13px 15px;border-radius:4px;cursor:pointer;transition:border-color .15s,background .15s
+}
+.opt:hover:not(:disabled){border-color:var(--gold);background:rgba(201,162,39,.09)}
+.opt:disabled{cursor:default}
+.opt:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.opt .ltr{
+  font-family:var(--mono);font-size:.8rem;color:var(--gold);flex-shrink:0;
+  border:1px solid rgba(201,162,39,.4);width:24px;height:24px;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;margin-top:1px
+}
+.opt.correct{border-color:var(--green);background:rgba(62,142,110,.18)}
+.opt.correct .ltr{border-color:var(--green);color:#8FD9BC}
+.opt.wrong{border-color:var(--rust);background:rgba(181,83,60,.16)}
+.opt.wrong .ltr{border-color:var(--rust);color:#E9A08C}
+.opt.dim{opacity:.5}
+
+.fb{
+  margin-top:14px;padding:13px 15px;border-radius:4px;font-size:.93rem;display:none;
+  border-left:3px solid var(--gold);background:rgba(201,162,39,.09);color:#E6EDF5
+}
+.fb.show{display:block;animation:rise .28s ease}
+.fb.hit{border-left-color:var(--green);background:rgba(62,142,110,.13)}
+.fb.miss{border-left-color:var(--rust);background:rgba(181,83,60,.12)}
+.fb b{color:var(--gold-soft)}
+@keyframes rise{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+
+/* ---------- Diagnostic ---------- */
+.brief{
+  border:1px solid rgba(201,162,39,.3);border-radius:5px;padding:22px;margin-bottom:22px;
+  background:rgba(201,162,39,.05)
+}
+.brief h3{font-family:var(--serif);font-size:1.2rem;margin-bottom:8px;color:var(--gold-soft)}
+.brief p{font-size:.96rem;color:#DCE5F0}
+.obs{
+  display:grid;grid-template-columns:1fr 250px;gap:16px;align-items:start;
+  padding:16px 0;border-top:1px solid rgba(255,255,255,.09)
+}
+.obs:first-of-type{border-top:0}
+.obs-txt{font-size:.95rem;color:#E4EBF4}
+.obs-txt .who{
+  display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px
+}
+select{
+  width:100%;background:var(--navy-800);color:var(--parchment);
+  border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:10px 11px;
+  font-family:var(--sans);font-size:.9rem;cursor:pointer
+}
+select:focus-visible{outline:2px solid var(--gold-soft);outline-offset:1px}
+select.ok{border-color:var(--green);background:rgba(62,142,110,.2)}
+select.no{border-color:var(--rust);background:rgba(181,83,60,.18)}
+.obs-fb{
+  grid-column:1/-1;font-size:.89rem;color:#CFDAE8;display:none;
+  border-left:2px solid var(--gold);padding:8px 12px;background:rgba(255,255,255,.03)
+}
+.obs-fb.show{display:block}
+
+/* ---------- Reflection ---------- */
+textarea{
+  width:100%;min-height:110px;background:var(--navy-800);color:var(--parchment);
+  border:1px solid rgba(255,255,255,.2);border-radius:4px;padding:13px;
+  font-family:var(--sans);font-size:.95rem;line-height:1.55;resize:vertical
+}
+textarea:focus-visible{outline:2px solid var(--gold-soft);outline-offset:1px}
+.count{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-top:7px;text-align:right}
+.count.met{color:var(--gold-soft)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  background:var(--gold);color:var(--navy-900);border:0;padding:13px 26px;border-radius:3px;
+  cursor:pointer;font-weight:600;transition:background .15s,transform .1s
+}
+.btn:hover:not(:disabled){background:var(--gold-soft)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{background:rgba(255,255,255,.14);color:var(--muted);cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--parchment);outline-offset:3px}
+.btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.btn.ghost:hover{background:rgba(201,162,39,.13)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
+
+/* ---------- Score rail ---------- */
+.rail{
+  position:sticky;top:0;z-index:40;background:rgba(10,22,40,.93);
+  border-bottom:1px solid rgba(201,162,39,.25);padding:11px 0;
+  backdrop-filter:blur(8px);font-family:var(--mono);font-size:.75rem;letter-spacing:.12em
+}
+.rail .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.rail .label{color:var(--muted);text-transform:uppercase}
+.rail .val{color:var(--gold-soft)}
+.bar{flex:1;min-width:110px;height:3px;background:rgba(255,255,255,.13);border-radius:2px;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .4s ease}
+
+/* ---------- Badge ---------- */
+.locked{
+  border:1px dashed rgba(201,162,39,.4);border-radius:5px;padding:34px 24px;text-align:center;
+  color:var(--muted)
+}
+.locked p{margin-bottom:6px}
+.locked .todo{font-size:.9rem}
+.locked .todo span{display:block;margin-top:5px}
+.locked .todo span.done{color:var(--gold-soft)}
+.locked .todo span.done::before{content:'✓  ';color:var(--green)}
+.locked .todo span::before{content:'○  '}
+.name-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+input[type=text]{
+  flex:1;min-width:220px;background:var(--navy-800);color:var(--parchment);
+  border:1px solid rgba(255,255,255,.2);border-radius:3px;padding:12px 13px;
+  font-family:var(--sans);font-size:.98rem
+}
+input[type=text]:focus-visible{outline:2px solid var(--gold-soft);outline-offset:1px}
+#badgeCanvas{
+  width:100%;height:auto;display:block;border-radius:5px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);border:1px solid rgba(201,162,39,.3)
+}
+.save-help{
+  display:none;margin-top:14px;font-size:.88rem;color:#D8E2EF;
+  border-left:2px solid var(--gold);padding:10px 14px;background:rgba(201,162,39,.08);border-radius:0 3px 3px 0
+}
+.save-help.show{display:block}
+.save-help b{color:var(--gold-soft)}
+.save-tip{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.save-tip b{color:var(--gold-soft)}
+.hidden{display:none}
+
+footer{
+  margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);
+  text-align:center;color:var(--muted);font-size:.82rem
+}
+
+@media(max-width:640px){
+  .obs{grid-template-columns:1fr}
+  .rail .bar{order:3;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+@media print{
+  body{background:#fff;color:#000}
+  .rail,.btn{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="wrap">
+    <span class="label">Progress</span>
+    <div class="bar"><span id="progBar"></span></div>
+    <span class="val" id="progTxt">0 of 11 points</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">MGMT 4690 · Organizational Behavior</div>
+  <h1>The Workplace Dynamics <em>Lab</em></h1>
+  <p class="sub">Watch the briefing, read five situations the way a behavioral scientist would, then diagnose a company that is quietly coming apart. About 20 minutes, start to finish.</p>
+  <div class="meta-strip">
+    <span class="chip">Video · ~10 min</span>
+    <span class="chip">Analysis · ~10 min</span>
+    <span class="chip">Badge on completion</span>
+  </div>
+</header>
+
+<!-- ============ 1. VIDEO ============ -->
+<section id="watch">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Watch the briefing</h2></div>
+  <p class="sec-note">Organizational Behaviour: Psychology of Workplace Dynamics. Watch it once through before you answer anything — the questions below reward understanding the ideas, not memorizing lines.</p>
+
+  <a class="video-link" href="https://youtu.be/zF8PY8pyrEQ" target="_blank" rel="noopener">
+    <span class="vl-icon" aria-hidden="true">▶</span>
+    <span class="vl-body">
+      <span class="vl-kicker">Watch on YouTube</span>
+      <span class="vl-title">Organizational Behaviour: Psychology of Workplace Dynamics</span>
+      <span class="vl-url">youtu.be/zF8PY8pyrEQ</span>
+    </span>
+    <span class="vl-arrow" aria-hidden="true">↗</span>
+  </a>
+  <p class="video-cap">Opens in a new tab. Come back to this page when you're done — nothing here is saved, so leave it open.</p>
+
+  <div class="watchfor">
+    <h3>Listen for these</h3>
+    <ul>
+      <li>The three levels behavior gets analyzed at — the person, the group, the organization</li>
+      <li>How perception distorts the story we tell about someone else's behavior</li>
+      <li>What actually drives effort, and what only appears to</li>
+      <li>What changes when an individual becomes part of a group</li>
+      <li>The gap between what an organization says it values and what it rewards</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 2. MCQ ============ -->
+<section id="check">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Read five situations</h2></div>
+  <p class="sec-note">Each one is a small workplace scene. Pick the reading that fits best — you get one attempt per question, and an explanation either way.</p>
+  <div id="mcqHost"></div>
+</section>
+
+<!-- ============ 3. DIAGNOSTIC ============ -->
+<section id="diagnose">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Diagnose Halverson Freight</h2></div>
+  <p class="sec-note">You have been brought in for two days. Below are six things you observed. Name the mechanism driving each one — each option is used exactly once.</p>
+
+  <div class="brief">
+    <h3>The engagement</h3>
+    <p>Halverson Freight runs regional trucking out of three terminals. Revenue is flat, but turnover in the dispatch office has tripled in eighteen months and the last two employee surveys were quietly shelved. The operations VP tells you, "Nothing is broken. People just aren't what they used to be." You spend two days on site and write down what you see.</p>
+  </div>
+
+  <div class="card" id="diagHost"></div>
+
+  <div class="btn-row">
+    <button class="btn" id="checkDiag">Check my diagnosis</button>
+    <button class="btn ghost hidden" id="retryDiag">Clear and retry</button>
+  </div>
+</section>
+
+<!-- ============ 4. RECOMMENDATION ============ -->
+<section id="recommend">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Write the one recommendation</h2></div>
+  <p class="sec-note">The VP will read exactly one paragraph. Pick the single finding you would lead with, say what you would change, and name the behavior you expect to shift. Three or four sentences.</p>
+  <div class="card">
+    <textarea id="reflect" placeholder="The finding I would lead with is… I would change… I expect this to shift…"></textarea>
+    <div class="count" id="count">0 / 200 characters</div>
+  </div>
+</section>
+
+<!-- ============ 5. BADGE ============ -->
+<section id="badge">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Claim your badge</h2></div>
+  <p class="sec-note">Save it as an image and submit it wherever your instructor asks.</p>
+
+  <div class="locked" id="lockBox">
+    <p style="font-family:var(--serif);font-size:1.15rem;color:var(--gold-soft)">Badge locked</p>
+    <div class="todo">
+      <span id="t1">Answer all five situations</span>
+      <span id="t2">Check your Halverson diagnosis</span>
+      <span id="t3">Write your recommendation (200+ characters)</span>
+    </div>
+  </div>
+
+  <div class="card hidden" id="badgeBox">
+    <div class="name-row">
+      <input type="text" id="studentName" placeholder="Your full name, as it should appear" maxlength="42">
+      <button class="btn" id="makeBadge">Generate badge</button>
+    </div>
+    <canvas id="badgeCanvas" width="1400" height="900" class="hidden"></canvas>
+    <div class="btn-row hidden" id="saveRow">
+      <button class="btn" id="saveBadge">Save as image</button>
+      <button class="btn ghost" id="openBadge">Open badge in new tab</button>
+    </div>
+    <p class="save-help" id="saveHelp"></p>
+    <p class="save-tip hidden" id="saveTip">On a phone you can also press and hold the badge above, then choose <b>Save image</b>.</p>
+  </div>
+</section>
+
+<footer>
+  MGMT 4690 · Organizational Behavior · Abraham Baldwin Agricultural College<br>
+  Halverson Freight is fictional. Any resemblance to your last job is a coincidence worth discussing.
+</footer>
+
+</div>
+
+<script>
+/* ============================================================
+   DATA
+============================================================ */
+const MCQ = [
+  {
+    tag: 'Situation 01 · Levels of analysis',
+    stem: 'A hospital unit has the highest medication-error rate in the system. Administration responds by retraining the four nurses involved in the most recent errors. Six months later the rate is unchanged, though three of those four nurses have transferred out and been replaced.',
+    ask: 'What does the persistence of the error rate most strongly suggest?',
+    opts: [
+      { t:'The replacement nurses were hired with the same skill deficits, so the retraining content needs revision.',
+        f:'This keeps the explanation at the individual level, which is exactly what the evidence rules out. When the people change and the outcome does not, the cause is unlikely to live inside the people.' },
+      { t:'The cause operates above the individual level — in how the unit is staffed, scheduled, or structured.',
+        f:'Correct. The personnel changed and the outcome held steady, which points past individual competence toward group and organizational conditions: workload, handoff design, staffing ratios, interruption rates. Diagnosing at the wrong level produces interventions that cannot work no matter how well they are executed.', c:true },
+      { t:'Medication errors are largely random, so a six-month window is too short to show improvement.',
+        f:'Treating the pattern as noise ignores that this unit is the highest in the system — a stable difference across units is precisely what a systemic cause looks like.' },
+      { t:'The retraining was likely delivered poorly, since well-designed training reliably changes behavior.',
+        f:'Training quality is worth examining, but it cannot explain why the rate held after most of the trained nurses left. The problem outlasted the people it was attributed to.' }
+    ]
+  },
+  {
+    tag: 'Situation 02 · Perception and attribution',
+    stem: 'A project manager misses two deadlines in a month. Her supervisor concludes she has "checked out since the reorg." What the supervisor does not know: her data feed from another department has been arriving four days late, and she has escalated it twice. When the supervisor himself missed a deadline last quarter, he explained it as a vendor problem.',
+    ask: 'What is the supervisor doing?',
+    opts: [
+      { t:'Applying a consistent standard — he expects people to deliver regardless of upstream delays.',
+        f:'The standard is not consistent. He accepted an external cause for his own late work and rejected one for hers. That asymmetry is the whole point of the scenario.' },
+      { t:'Anchoring on the reorg because it was the most recent major change.',
+        f:'Recency is doing some work here, but it does not capture the central asymmetry: he explains his own lateness situationally and hers dispositionally.' },
+      { t:'Explaining her behavior by character while explaining his own by circumstance.',
+        f:'Correct. This is the fundamental attribution error paired with a self-serving bias: other people\'s failures get traced to who they are, our own get traced to what was happening around us. It is consequential because a character diagnosis produces a performance conversation, while a situational one produces a fix to the data feed.', c:true },
+      { t:'Relying on a stereotype about employees who survive reorganizations.',
+        f:'Nothing indicates he is applying a belief about a social category. He is misreading one person\'s causes, which is a different error.' }
+    ]
+  },
+  {
+    tag: 'Situation 03 · Motivation',
+    stem: 'A software team maintains an internal tool nobody assigned them — they built it because the old process irritated them, and they improve it on slow afternoons. Management notices, and announces a $50 bonus for each improvement shipped. Contributions spike for five weeks, then fall below where they started. The tool is now maintained only when someone asks.',
+    ask: 'What best explains the collapse below baseline?',
+    opts: [
+      { t:'The bonus was too small to sustain interest once the novelty faded.',
+        f:'A larger bonus would likely produce a larger spike and the same collapse. The problem is not the size of the reward but what introducing one did to the reason for the work.' },
+      { t:'The reward reframed voluntary work as paid work, so the original reason for doing it stopped applying.',
+        f:'Correct. This is the classic overjustification effect: when an external reward is attached to something already intrinsically motivating, people re-attribute their effort to the payment. Withdraw or normalize the payment and the activity now needs a reason it no longer has. Notice the fall goes below the starting point — that is the signature.', c:true },
+      { t:'The team became overloaded with assigned work and lost the slow afternoons.',
+        f:'Nothing in the scenario indicates a workload change, and this would not explain why the drop settled below the original, unpaid baseline.' },
+      { t:'Shipping small improvements for pay felt inequitable compared with peers on higher-visibility projects.',
+        f:'Equity comparison is a real mechanism, but the scenario gives no peer comparison. The change described is that the work acquired a price.' }
+    ]
+  },
+  {
+    tag: 'Situation 04 · Groups',
+    stem: 'A senior leadership team has met weekly for three years with no turnover. Their last four major decisions were unanimous and were reached quickly. In private, two members separately tell you they had serious reservations about the most recent decision but did not raise them because "the room was already there and I did not want to be the one."',
+    ask: 'What is the most accurate reading?',
+    opts: [
+      { t:'The team has strong cohesion, which is producing efficient decisions.',
+        f:'Cohesion is present, but reading unanimity as efficiency misses that two members withheld genuine objections. Speed here reflects suppressed dissent rather than actual agreement.' },
+      { t:'Individual effort is being diluted because responsibility is spread across the group.',
+        f:'That describes social loafing — reduced effort under diffused accountability. These members are not withholding effort; they are withholding disagreement, which is a different failure.' },
+      { t:'The cost of dissenting has become high enough that agreement is no longer informative.',
+        f:'Correct. When a stable, cohesive group makes rapid unanimous decisions while privately holding reservations, the unanimity has stopped carrying information — it measures the perceived cost of speaking, not the quality of the decision. This is groupthink, and the practical fix is structural: assigned dissent, anonymous input, decisions revisited after a delay.', c:true },
+      { t:'Three years without turnover means the members simply have genuinely converged views.',
+        f:'The two private conversations contradict this directly. They had reservations. What converged was the public position, not the private judgment.' }
+    ]
+  },
+  {
+    tag: 'Situation 05 · Organizational culture',
+    stem: 'A firm\'s wall poster and onboarding deck lead with "Speak up — psychological safety is non-negotiable." Last year an analyst raised a concern about a client engagement in a review meeting. The engagement continued; the analyst was moved to a smaller account at the next staffing cycle. Nobody discussed the two events together, and everyone noticed.',
+    ask: 'What is the culture at this firm?',
+    opts: [
+      { t:'Stated accurately on the poster, but undermined by one manager\'s poor staffing decision.',
+        f:'Framing it as one manager\'s lapse understates the reach. Everyone noticed, and everyone updated. The signal traveled far beyond the person who sent it.' },
+      { t:'In transition — the espoused value is new and behavior has not caught up yet.',
+        f:'Possible in principle, but nothing suggests the value is new or that anything is moving toward it. What is described is a consequence that landed and a silence that followed.' },
+      { t:'Whatever the staffing decision taught people, because that is what everyone will act on.',
+        f:'Correct. Culture is carried by what gets rewarded, punished, and tolerated — not by what gets printed. When an espoused value and an enacted consequence conflict, people update on the consequence, and the poster becomes evidence that stated values are not reliable. Restoring safety here costs far more than never claiming it would have.', c:true },
+      { t:'Impossible to characterize from a single incident without survey data.',
+        f:'Reasonable caution, but the scenario supplies what matters: a visible consequence and a shared, unspoken interpretation of it. That is a cultural signal, and it is already operating.' }
+    ]
+  }
+];
+
+const CONSTRUCTS = [
+  'Social loafing',
+  'Fundamental attribution error',
+  'Absent psychological safety',
+  'Perceived inequity',
+  'Espoused value contradicted by practice',
+  'Intrinsic motivation displaced by reward'
+];
+
+const OBS = [
+  { who:'Terminal 2 · Loading bay',
+    txt:'The three-person load-audit team consistently finishes last among the terminals. Individually, each member has strong solo performance records. Audit results are logged under the team name only; no individual is ever named in the report.',
+    a:'Social loafing',
+    why:'Effort drops when contribution is unidentifiable and results are pooled. Strong solo records plus weak group output plus no individual attribution is the standard signature. The fix is structural — make contribution visible — not motivational.' },
+  { who:'Dispatch office · Supervisor interview',
+    txt:'A supervisor describes his newest dispatcher as "lazy — she stalls on hard routes." Her route log shows she stalls on exactly the routes where the customer contact list is out of date, a data problem she has flagged twice.',
+    a:'Fundamental attribution error',
+    why:'A situational cause with documentation behind it is being read as a character trait. The practical cost is that a character diagnosis leads to a coaching conversation while the stale contact list stays broken.' },
+  { who:'Safety committee · Meeting observation',
+    txt:'In the monthly safety meeting, the floor is opened for concerns and nobody speaks. Afterward, in the parking lot, two mechanics describe the same brake-inspection shortcut to you in detail. Neither will put it in writing.',
+    a:'Absent psychological safety',
+    why:'Information exists and is deliberately routed around the formal channel. Silence in the room combined with candor outside it means people have judged that speaking up carries more risk than staying quiet — which makes the safety meeting a source of false assurance.' },
+  { who:'Terminal 3 · Exit interviews',
+    txt:'Departing drivers at Terminal 3 cite pay as their reason for leaving. Their pay is identical to Terminals 1 and 2. What differs is that Terminal 3 drivers absorb the longest unpaid pre-trip inspections while their posted mileage bonuses match everyone else\'s.',
+    a:'Perceived inequity',
+    why:'People evaluate their outcome-to-input ratio against a reference group, not in isolation. Identical pay for meaningfully greater input registers as underpayment. "Pay" is the vocabulary available to them; the mechanism is comparison.' },
+  { who:'Executive suite · Document review',
+    txt:'The company handbook opens with "Safety before schedule." The quarterly bonus for terminal managers is calculated on on-time delivery percentage with no safety component. Last quarter\'s top bonus went to the terminal with the most reported near-misses.',
+    a:'Espoused value contradicted by practice',
+    why:'The handbook states one priority and the compensation system rewards the opposite. Employees resolve the contradiction by following the money, and the stated value degrades into evidence that official statements should be discounted.' },
+  { who:'Maintenance bay · Longtime technician',
+    txt:'A technician spent years writing informal repair guides for the shared drive on his own initiative. Six months ago management created a $75-per-guide incentive. Submissions rose sharply, then stopped. He now says, "That was never a job. It is now, and it does not pay enough."',
+    a:'Intrinsic motivation displaced by reward',
+    why:'Attaching a price to voluntarily given work re-frames it as a transaction. Once it is a transaction, it gets evaluated on transactional terms — and his own sentence shows exactly that reframing happening.' }
+];
+
+const MIN_CHARS = 200;
+
+/* ============================================================
+   STATE
+============================================================ */
+const state = { mcqAnswered:0, mcqScore:0, diagChecked:false, diagScore:0, reflectOK:false };
+
+/* ============================================================
+   BUILD MCQ
+============================================================ */
+const mcqHost = document.getElementById('mcqHost');
+MCQ.forEach((q, qi) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const letters = ['A','B','C','D'];
+
+  const opts = q.opts.map((o, oi) =>
+    `<button class="opt" data-q="${qi}" data-o="${oi}">
+       <span class="ltr">${letters[oi]}</span><span>${o.t}</span>
+     </button>`).join('');
+
+  card.innerHTML = `
+    <div class="q-tag">${q.tag}</div>
+    <p class="stem">${q.stem}</p>
+    <p class="ask">${q.ask}</p>
+    <div class="opts">${opts}</div>
+    <div class="fb" id="fb-${qi}"></div>`;
+  mcqHost.appendChild(card);
+});
+
+mcqHost.addEventListener('click', e => {
+  const btn = e.target.closest('.opt');
+  if (!btn || btn.disabled) return;
+
+  const qi = +btn.dataset.q, oi = +btn.dataset.o;
+  const q = MCQ[qi];
+  const chosen = q.opts[oi];
+  const correctIdx = q.opts.findIndex(o => o.c);
+
+  document.querySelectorAll(`.opt[data-q="${qi}"]`).forEach((b, i) => {
+    b.disabled = true;
+    if (i === correctIdx) b.classList.add('correct');
+    else if (i === oi) b.classList.add('wrong');
+    else b.classList.add('dim');
+  });
+
+  const fb = document.getElementById('fb-' + qi);
+  fb.className = 'fb show ' + (chosen.c ? 'hit' : 'miss');
+  fb.innerHTML = chosen.c
+    ? `<b>Correct.</b> ${chosen.f.replace(/^Correct\.\s*/, '')}`
+    : `<b>Not quite.</b> ${chosen.f}<br><br><b>The stronger reading:</b> ${q.opts[correctIdx].f.replace(/^Correct\.\s*/, '')}`;
+
+  state.mcqAnswered++;
+  if (chosen.c) state.mcqScore++;
+  update();
+});
+
+/* ============================================================
+   BUILD DIAGNOSTIC
+============================================================ */
+const diagHost = document.getElementById('diagHost');
+OBS.forEach((o, i) => {
+  const row = document.createElement('div');
+  row.className = 'obs';
+  const options = CONSTRUCTS.map(c => `<option value="${c}">${c}</option>`).join('');
+  row.innerHTML = `
+    <div class="obs-txt"><span class="who">${o.who}</span>${o.txt}</div>
+    <div>
+      <label class="hidden" for="sel-${i}">Mechanism for observation ${i+1}</label>
+      <select id="sel-${i}" data-i="${i}">
+        <option value="">Select the mechanism…</option>${options}
+      </select>
+    </div>
+    <div class="obs-fb" id="ofb-${i}"></div>`;
+  diagHost.appendChild(row);
+});
+
+const checkBtn = document.getElementById('checkDiag');
+const retryBtn = document.getElementById('retryDiag');
+
+checkBtn.addEventListener('click', () => {
+  const sels = [...document.querySelectorAll('#diagHost select')];
+  if (sels.some(s => !s.value)) {
+    checkBtn.textContent = 'Answer every observation first';
+    setTimeout(() => checkBtn.textContent = 'Check my diagnosis', 1900);
+    return;
+  }
+
+  let right = 0;
+  sels.forEach(s => {
+    const i = +s.dataset.i, o = OBS[i];
+    const hit = s.value === o.a;
+    if (hit) right++;
+    s.classList.remove('ok','no');
+    s.classList.add(hit ? 'ok' : 'no');
+    const fb = document.getElementById('ofb-' + i);
+    fb.className = 'obs-fb show';
+    fb.innerHTML = hit
+      ? `<strong style="color:#8FD9BC">${o.a}.</strong> ${o.why}`
+      : `<strong style="color:#E9A08C">Reconsider.</strong> This one is <strong style="color:#E3C566">${o.a}</strong>. ${o.why}`;
+  });
+
+  if (!state.diagChecked) { state.diagChecked = true; state.diagScore = right; }
+  checkBtn.textContent = `${right} of 6 correct`;
+  checkBtn.disabled = true;
+  retryBtn.classList.remove('hidden');
+  update();
+});
+
+retryBtn.addEventListener('click', () => {
+  document.querySelectorAll('#diagHost select').forEach(s => {
+    s.value = ''; s.classList.remove('ok','no');
+  });
+  document.querySelectorAll('.obs-fb').forEach(f => f.className = 'obs-fb');
+  checkBtn.disabled = false;
+  checkBtn.textContent = 'Check my diagnosis';
+  retryBtn.classList.add('hidden');
+});
+
+/* ============================================================
+   REFLECTION
+============================================================ */
+const ta = document.getElementById('reflect'), cnt = document.getElementById('count');
+ta.addEventListener('input', () => {
+  const n = ta.value.trim().length;
+  cnt.textContent = `${n} / ${MIN_CHARS} characters`;
+  cnt.className = n >= MIN_CHARS ? 'count met' : 'count';
+  state.reflectOK = n >= MIN_CHARS;
+  update();
+});
+
+/* ============================================================
+   PROGRESS + UNLOCK
+============================================================ */
+function update() {
+  const pts = state.mcqScore + state.diagScore;
+  document.getElementById('progTxt').textContent = `${pts} of 11 points`;
+  document.getElementById('progBar').style.width = Math.round((pts / 11) * 100) + '%';
+
+  const done = [state.mcqAnswered === MCQ.length, state.diagChecked, state.reflectOK];
+  ['t1','t2','t3'].forEach((id, i) => {
+    document.getElementById(id).className = done[i] ? 'done' : '';
+  });
+
+  if (done.every(Boolean)) {
+    document.getElementById('lockBox').classList.add('hidden');
+    document.getElementById('badgeBox').classList.remove('hidden');
+  }
+}
+
+/* ============================================================
+   BADGE
+============================================================ */
+const canvas = document.getElementById('badgeCanvas');
+const ctx = canvas.getContext('2d');
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawBadge(name) {
+  const W = canvas.width, H = canvas.height, cx = W / 2;
+
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#132B4C');
+  g.addColorStop(.5, '#0A1628');
+  g.addColorStop(1, '#0D1F38');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  const glow = ctx.createRadialGradient(cx, 210, 20, cx, 210, 620);
+  glow.addColorStop(0, 'rgba(201,162,39,.13)');
+  glow.addColorStop(1, 'rgba(201,162,39,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = '#C9A227'; ctx.lineWidth = 4;
+  roundRect(40, 40, W - 80, H - 80, 8); ctx.stroke();
+  ctx.strokeStyle = 'rgba(201,162,39,.42)'; ctx.lineWidth = 1.5;
+  roundRect(58, 58, W - 116, H - 116, 5); ctx.stroke();
+
+  ctx.textAlign = 'center';
+
+  ctx.fillStyle = '#C9A227';
+  ctx.font = '500 21px "IBM Plex Mono", Consolas, monospace';
+  ctx.letterSpacing = '7px';
+  ctx.fillText('MGMT 4690 · ORGANIZATIONAL BEHAVIOR', cx, 148);
+  ctx.letterSpacing = '0px';
+
+  // seal
+  ctx.strokeStyle = '#C9A227'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(cx, 258, 52, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = 'rgba(201,162,39,.5)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.arc(cx, 258, 61, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#E3C566';
+  ctx.font = 'italic 600 46px Georgia, "Playfair Display", serif';
+  ctx.fillText('OB', cx, 274);
+
+  ctx.fillStyle = '#F5F2EA';
+  ctx.font = '700 76px Georgia, "Playfair Display", serif';
+  ctx.fillText('Workplace Dynamics Analyst', cx, 400);
+
+  ctx.fillStyle = '#8FA3BF';
+  ctx.font = '400 25px "IBM Plex Sans", "Segoe UI", sans-serif';
+  ctx.fillText('This badge is awarded to', cx, 462);
+
+  ctx.fillStyle = '#FFFFFF';
+  let size = 68;
+  ctx.font = `italic 600 ${size}px Georgia, "Playfair Display", serif`;
+  while (ctx.measureText(name).width > W - 260 && size > 30) {
+    size -= 3;
+    ctx.font = `italic 600 ${size}px Georgia, "Playfair Display", serif`;
+  }
+  ctx.fillText(name, cx, 540);
+
+  ctx.strokeStyle = 'rgba(201,162,39,.55)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx - 190, 578); ctx.lineTo(cx + 190, 578); ctx.stroke();
+
+  ctx.fillStyle = '#D8E2EF';
+  ctx.font = '400 25px "IBM Plex Sans", "Segoe UI", sans-serif';
+  ctx.fillText('for diagnosing behavior at the individual, group, and', cx, 626);
+  ctx.fillText('organizational levels — and naming what actually drives it', cx, 662);
+
+  const pts = state.mcqScore + state.diagScore;
+  ctx.fillStyle = '#C9A227';
+  ctx.font = '500 27px "IBM Plex Mono", Consolas, monospace';
+  ctx.letterSpacing = '3px';
+  ctx.fillText(`ANALYSIS SCORE  ${pts} / 11`, cx, 730);
+  ctx.letterSpacing = '0px';
+
+  const d = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  ctx.fillStyle = '#8FA3BF';
+  ctx.font = '400 20px "IBM Plex Mono", Consolas, monospace';
+  ctx.fillText(`Completed ${d}  ·  Abraham Baldwin Agricultural College`, cx, 800);
+}
+
+document.getElementById('makeBadge').addEventListener('click', () => {
+  const nameInput = document.getElementById('studentName');
+  const name = nameInput.value.trim();
+  if (!name) { nameInput.focus(); nameInput.placeholder = 'Enter your name to generate the badge'; return; }
+  drawBadge(name);
+  canvas.classList.remove('hidden');
+  document.getElementById('saveRow').classList.remove('hidden');
+  document.getElementById('saveTip').classList.remove('hidden');
+  canvas.scrollIntoView({ behavior:'smooth', block:'center' });
+});
+
+function fileName() {
+  const name = document.getElementById('studentName').value.trim() || 'student';
+  return `MGMT4690-Workplace-Dynamics-Badge-${name.replace(/[^a-z0-9]+/gi, '-')}.png`;
+}
+
+function fallback(msg) {
+  const box = document.getElementById('saveHelp');
+  box.innerHTML = msg;
+  box.classList.add('show');
+}
+
+function download(blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName();
+  a.rel = 'noopener';
+  document.body.appendChild(a);   // Firefox requires the anchor to be in the DOM
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+
+  fallback('Saved to your downloads. If nothing appeared, use <b>Open badge in new tab</b> below, then right-click or long-press the image and choose <b>Save image</b>.');
+}
+
+document.getElementById('saveBadge').addEventListener('click', () => {
+  try {
+    if (canvas.toBlob) {
+      canvas.toBlob(blob => {
+        if (blob) download(blob);
+        else fallback('This browser blocked the automatic download. Use <b>Open badge in new tab</b> below, then long-press or right-click the image and choose <b>Save image</b>.');
+      }, 'image/png');
+    } else {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = fileName();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+  } catch (err) {
+    fallback('This browser blocked the automatic download. Use <b>Open badge in new tab</b> below, then long-press or right-click the image and choose <b>Save image</b>.');
+  }
+});
+
+document.getElementById('openBadge').addEventListener('click', () => {
+  const open = url => {
+    const w = window.open();
+    if (w) {
+      w.document.write(`<title>${fileName()}</title><body style="margin:0;background:#0A1628;display:flex;align-items:center;justify-content:center;min-height:100vh"><img src="${url}" style="max-width:100%;height:auto"></body>`);
+      w.document.close();
+    } else {
+      fallback('Your browser blocked the pop-up. Allow pop-ups for this page, or right-click the badge above and choose <b>Save image as</b>.');
+    }
+  };
+  if (canvas.toBlob) canvas.toBlob(blob => open(URL.createObjectURL(blob)), 'image/png');
+  else open(canvas.toDataURL('image/png'));
+});
+
+update();
+</script>
+</body>
+</html>
